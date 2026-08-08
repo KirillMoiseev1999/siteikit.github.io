@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>МЦ ИКИТ СФУ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=JetBrains+Mono:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <style>
+        /* ================================================================
+           ПАЛИТРА МЦ (пурпурно-фиолетовая)
+           50-950 оттенки
+           ================================================================ */
+
+        :root {
+            --mc-50: #F1F5FF;
+            --mc-100: #D3D8FF;
+            --mc-200: #B7BBFF;
+            --mc-300: #9D9FFE;
+            --mc-400: #7E7EE7;
+            --mc-500: #6E6DCC;
+            --mc-600: #5957A9;
+            --mc-700: #454483;
+            --mc-800: #32325D;
+            --mc-900: #20213B;
+            --mc-950: #0F101E;
+
+            --accent-orange: #FF7243;
+            --accent-yellow: #FFDE36;
+            --accent-cyan: #3CDED7;
+            --accent-pink: #FF8C81;
+            --accent-green: #00A9A3;
+
+            --text-light: #F8F9FA;
+            --text-dark: #1A1A2E;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--mc-50);
+            color: var(--mc-950);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ================================================================
+           ДЕКОРАТИВНЫЕ ЭЛЕМЕНТЫ
+           ================================================================ */
+
+        .divider-stars {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin: 32px 0;
+        }
+        .divider-stars .line {
+            flex: 1;
+            max-width: 100px;
+            height: 2px;
+            background: var(--mc-300);
+            opacity: 0.3;
+        }
+        .divider-stars .stars {
+            font-size: 16px;
+            letter-spacing: 6px;
+            color: var(--mc-400);
+        }
+
+        .shape-diamond {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background: var(--mc-400);
+            transform: rotate(45deg);
+            margin: 0 6px;
+        }
+
+        .shape-circle {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent-orange);
+            margin: 0 6px;
+        }
+
+        .quote-mark-big {
+            font-family: 'Playfair Display', serif;
+            font-size: 72px;
+            line-height: 0.7;
+            color: var(--mc-300);
+            opacity: 0.4;
+            display: inline-block;
+        }
+
+        /* ================================================================
+           БЛОКИ С КОДОМ (как на второй фотке)
+           ================================================================ */
+
+        .code-block {
+            background: var(--mc-950);
+            border-radius: 12px;
+            padding: 20px 24px;
+            border: 1px solid var(--mc-700);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            color: var(--mc-100);
+            overflow-x: auto;
+            position: relative;
+            margin: 16px 0;
+        }
+        .code-block .comment {
+            color: var(--mc-500);
+        }
+        .code-block .keyword {
+            color: var(--accent-cyan);
+        }
+        .code-block .string {
+            color: var(--accent-yellow);
+        }
+        .code-block .function {
+            color: var(--accent-pink);
+        }
+        .code-block .variable {
+            color: var(--mc-200);
+        }
+        .code-block .number {
+            color: var(--accent-orange);
+        }
+        .code-block .bracket {
+            color: var(--mc-300);
+        }
+        .code-block .type {
+            color: var(--accent-green);
+        }
+
+        /* ================================================================
+           ПЛАШКИ-ИКОНКИ
+           ================================================================ */
+
+        .icon-plate {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--mc-100);
+            color: var(--mc-700);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            border: 1px solid var(--mc-200);
+            transition: all 0.3s;
+        }
+        .icon-plate:hover {
+            background: var(--mc-400);
+            color: #fff;
+            border-color: var(--mc-400);
+            transform: translateY(-2px);
+        }
+        .icon-plate .emoji {
+            font-size: 16px;
+        }
+
+        .icon-plate-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            color: var(--mc-600);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            border: 1.5px solid var(--mc-300);
+            transition: all 0.3s;
+        }
+        .icon-plate-outline:hover {
+            background: var(--mc-300);
+            color: #fff;
+        }
+
+        .icon-plate-accent {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent-orange);
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            border: none;
+            transition: all 0.3s;
+        }
+        .icon-plate-accent:hover {
+            transform: scale(1.04);
+            box-shadow: 0 4px 16px rgba(255, 114, 67, 0.3);
+        }
+
+        .plates-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 16px 0;
+        }
+
+        /* ================================================================
+           ХЕДЕР
+           ================================================================ */
+
+        .header {
+            background: var(--mc-950);
+            padding: 16px 0;
+            border-bottom: 2px solid var(--mc-400);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--mc-100);
+        }
+        .logo .highlight {
+            color: var(--mc-300);
+        }
+        .logo .accent {
+            color: var(--accent-orange);
+        }
+
+        .nav {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+        .nav a {
+            color: var(--mc-300);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+        .nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-orange);
+            transition: width 0.3s;
+        }
+        .nav a:hover {
+            color: #fff;
+        }
+        .nav a:hover::after {
+            width: 100%;
+        }
+
+        /* ================================================================
+           ГЕРОЙ
+           ================================================================ */
+
+        .hero {
+            background: linear-gradient(135deg, var(--mc-950) 0%, var(--mc-800) 100%);
+            padding: 72px 0 64px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '✦ ✦ ✦ ✦ ✦';
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            font-size: 14px;
+            letter-spacing: 12px;
+            color: var(--mc-400);
+            opacity: 0.15;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.15;
+            margin-bottom: 12px;
+        }
+        .hero h1 .highlight {
+            color: var(--mc-300);
+        }
+        .hero h1 .accent {
+            color: var(--accent-orange);
+        }
+
+        .hero p {
+            font-size: 17px;
+            color: rgba(255,255,255,0.6);
+            max-width: 480px;
+            margin-bottom: 24px;
+            line-height: 1.7;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+        .hero-stats .stat .number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--mc-300);
+            display: block;
+            line-height: 1;
+        }
+        .hero-stats .stat .label {
+            font-size: 12px;
+            color: rgba(255,255,255,0.4);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-right {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .hero-code {
+            background: rgba(15, 16, 30, 0.8);
+            border-radius: 12px;
+            padding: 20px 24px;
+            border: 1px solid var(--mc-700);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            color: var(--mc-100);
+            backdrop-filter: blur(4px);
+        }
+        .hero-code .comment {
+            color: var(--mc-500);
+        }
+        .hero-code .keyword {
+            color: var(--accent-cyan);
+        }
+        .hero-code .string {
+            color: var(--accent-yellow);
+        }
+        .hero-code .function {
+            color: var(--accent-pink);
+        }
+        .hero-code .type {
+            color: var(--accent-green);
+        }
+
+        /* ================================================================
+           СЕКЦИИ
+           ================================================================ */
+
+        .section {
+            padding: 64px 0;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            font-weight: 700;
+            color: var(--mc-900);
+            margin-bottom: 8px;
+        }
+        .section-title .accent {
+            color: var(--mc-500);
+        }
+
+        .section-subtitle {
+            font-size: 16px;
+            color: var(--mc-600);
+            margin-bottom: 32px;
+        }
+
+        /* ================================================================
+           СМЫСЛЫ
+           ================================================================ */
+
+        .meanings-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .meaning-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 24px 20px;
+            border: 1px solid var(--mc-200);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+        .meaning-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(110, 109, 204, 0.12);
+        }
+        .meaning-card .emoji {
+            font-size: 36px;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .meaning-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--mc-800);
+        }
+        .meaning-card p {
+            font-size: 14px;
+            color: var(--mc-600);
+            margin-top: 4px;
+        }
+
+        /* ================================================================
+           НАПРАВЛЕНИЯ
+           ================================================================ */
+
+        .directions-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .direction-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid var(--mc-200);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .direction-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--mc-400);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .direction-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(110, 109, 204, 0.1);
+        }
+        .direction-card:hover::before {
+            opacity: 1;
+        }
+
+        .direction-card .icon {
+            font-size: 28px;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .direction-card h3 {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--mc-800);
+            margin-bottom: 6px;
+        }
+        .direction-card p {
+            font-size: 14px;
+            color: var(--mc-600);
+            line-height: 1.6;
+        }
+
+        /* ================================================================
+           ВИДЕО-БЛОК
+           ================================================================ */
+
+        .video-block {
+            margin: 28px 0;
+            border-radius: 16px;
+            overflow: hidden;
+            background: var(--mc-950);
+            border: 1px solid var(--mc-700);
+        }
+
+        .video-placeholder {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            background: var(--mc-900);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: var(--mc-300);
+            font-size: 14px;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+        .video-placeholder:hover {
+            opacity: 0.8;
+        }
+        .video-placeholder .play-icon {
+            font-size: 56px;
+            color: var(--accent-orange);
+            margin-bottom: 8px;
+            transition: transform 0.3s;
+        }
+        .video-placeholder:hover .play-icon {
+            transform: scale(1.1);
+        }
+        .video-placeholder .label {
+            color: var(--mc-500);
+            font-size: 13px;
+        }
+
+        .video-caption {
+            padding: 12px 20px;
+            background: var(--mc-950);
+            color: var(--mc-400);
+            font-size: 13px;
+            border-top: 1px solid var(--mc-700);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .video-caption .tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .video-caption .tags span {
+            background: var(--mc-800);
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            color: var(--mc-300);
+        }
+
+        /* ================================================================
+           КАРУСЕЛЬ ФОТОГРАФИЙ
+           ================================================================ */
+
+        .carousel-block {
+            margin: 28px 0;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #fff;
+            border: 1px solid var(--mc-200);
+        }
+
+        .carousel-track {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+        .carousel-track::-webkit-scrollbar {
+            height: 4px;
+        }
+        .carousel-track::-webkit-scrollbar-thumb {
+            background: var(--mc-400);
+            border-radius: 4px;
+        }
+        .carousel-track::-webkit-scrollbar-track {
+            background: var(--mc-100);
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            scroll-snap-align: start;
+            padding: 16px 20px;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-slide .photo-placeholder {
+            width: 95%;
+            height: 95%;
+            background: var(--mc-100);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: var(--mc-400);
+            border: 2px dashed var(--mc-300);
+            position: relative;
+            overflow: hidden;
+        }
+                .carousel-slide .photo-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;  /* ← вместо cover */
+            border-radius: 12px;
+        }
+        .carousel-slide .photo-placeholder .badge {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: var(--mc-950);
+            color: var(--mc-100);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .carousel-slide .photo-caption {
+            padding: 12px 0 4px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--mc-700);
+            width: 100%;
+        }
+        .carousel-slide .photo-caption small {
+            font-weight: 400;
+            color: var(--mc-500);
+            font-size: 13px;
+            display: block;
+        }
+
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 0 16px;
+            background: #fff;
+            border-top: 1px solid var(--mc-100);
+        }
+        .carousel-dots .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--mc-200);
+            transition: background 0.3s;
+            cursor: pointer;
+        }
+        .carousel-dots .dot.active {
+            background: var(--mc-400);
+            width: 24px;
+            border-radius: 4px;
+        }
+        .carousel-dots .dot:hover {
+            background: var(--mc-300);
+        }
+
+        /* ================================================================
+           АУДИО-БЛОК (ГОЛОСОВОЕ СООБЩЕНИЕ)
+           ================================================================ */
+
+        .audio-block {
+            margin: 28px 0;
+            border-radius: 16px;
+            background: #fff;
+            border: 1px solid var(--mc-200);
+            padding: 20px 24px;
+        }
+
+        .audio-block .audio-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .audio-block .audio-header .avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--mc-200);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: var(--mc-600);
+            flex-shrink: 0;
+        }
+        .audio-block .audio-header .info {
+            flex: 1;
+        }
+        .audio-block .audio-header .info .name {
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--mc-800);
+        }
+        .audio-block .audio-header .info .time {
+            font-size: 12px;
+            color: var(--mc-500);
+        }
+
+        .audio-player {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: var(--mc-50);
+            border-radius: 12px;
+            padding: 12px 18px;
+            border: 1px solid var(--mc-200);
+        }
+        .audio-player .play-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--mc-500);
+            border: none;
+            color: #fff;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background 0.3s;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .audio-player .play-btn:hover {
+            background: var(--mc-400);
+        }
+
+        .audio-player .waveform {
+            flex: 1;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            padding: 0 8px;
+        }
+        .audio-player .waveform .bar {
+            flex: 1;
+            height: 100%;
+            background: var(--mc-200);
+            border-radius: 2px;
+            transition: height 0.2s;
+        }
+        .audio-player .waveform .bar.active {
+            background: var(--mc-400);
+        }
+        .audio-player .waveform .bar:nth-child(1) { height: 20%; }
+        .audio-player .waveform .bar:nth-child(2) { height: 45%; }
+        .audio-player .waveform .bar:nth-child(3) { height: 70%; }
+        .audio-player .waveform .bar:nth-child(4) { height: 90%; }
+        .audio-player .waveform .bar:nth-child(5) { height: 60%; }
+        .audio-player .waveform .bar:nth-child(6) { height: 40%; }
+        .audio-player .waveform .bar:nth-child(7) { height: 80%; }
+        .audio-player .waveform .bar:nth-child(8) { height: 100%; }
+        .audio-player .waveform .bar:nth-child(9) { height: 50%; }
+        .audio-player .waveform .bar:nth-child(10) { height: 30%; }
+        .audio-player .waveform .bar:nth-child(11) { height: 65%; }
+        .audio-player .waveform .bar:nth-child(12) { height: 85%; }
+        .audio-player .waveform .bar:nth-child(13) { height: 45%; }
+        .audio-player .waveform .bar:nth-child(14) { height: 25%; }
+        .audio-player .waveform .bar:nth-child(15) { height: 55%; }
+
+        .audio-player .duration {
+            font-size: 13px;
+            color: var(--mc-500);
+            font-weight: 600;
+            flex-shrink: 0;
+            min-width: 40px;
+        }
+
+        .audio-block .audio-footer {
+            margin-top: 10px;
+            font-size: 12px;
+            color: var(--mc-500);
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        /* ================================================================
+           МЕРОПРИЯТИЯ
+           ================================================================ */
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .event-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid var(--mc-200);
+            transition: transform 0.3s;
+        }
+        .event-card:hover {
+            transform: translateY(-4px);
+        }
+        .event-card .tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--mc-500);
+            background: var(--mc-50);
+            padding: 2px 12px;
+            border-radius: 20px;
+            margin-bottom: 8px;
+            border: 1px solid var(--mc-200);
+        }
+        .event-card h4 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--mc-900);
+            margin-bottom: 6px;
+        }
+        .event-card p {
+            font-size: 14px;
+            color: var(--mc-600);
+            line-height: 1.6;
+        }
+
+        /* ================================================================
+           ФУТЕР
+           ================================================================ */
+
+        .footer {
+            background: var(--mc-950);
+            padding: 32px 0;
+            border-top: 2px solid var(--mc-700);
+        }
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .footer p {
+            font-size: 13px;
+            color: var(--mc-500);
+        }
+        .footer .socials {
+            display: flex;
+            gap: 20px;
+        }
+        .footer .socials a {
+            color: var(--mc-500);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+        .footer .socials a:hover {
+            color: var(--mc-200);
+        }
+
+        /* ================================================================
+           АДАПТИВ
+           ================================================================ */
+
+        @media (max-width: 1024px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero p {
+                margin: 0 auto 24px;
+            }
+            .hero-stats {
+                justify-content: center;
+            }
+            .meanings-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .directions-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .events-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero h1 {
+                font-size: 34px;
+            }
+            .meanings-grid {
+                grid-template-columns: 1fr;
+            }
+            .directions-grid {
+                grid-template-columns: 1fr;
+            }
+            .section-title {
+                font-size: 28px;
+            }
+            .nav {
+                gap: 14px;
+            }
+            .nav a {
+                font-size: 12px;
+            }
+            .carousel-slide .photo-placeholder {
+                height: 200px;
+            }
+            .audio-player {
+                flex-wrap: wrap;
+            }
+            .audio-player .waveform {
+                flex-basis: 100%;
+                height: 24px;
+                order: 3;
+            }
+            .video-placeholder .play-icon {
+                font-size: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================================================================
+    ХЕДЕР
+    ================================================================ -->
+
+    <header class="header">
+        <div class="container header-inner">
+            <div class="logo">
+                <a href="#" class="logo-link" style="text-decoration: none;">
+                    <span class="highlight">МЦ</span> <span class="accent">ИКИТ</span>
+                    <img src="image/logomc.svg" alt="ИКИТ" style="height:28px;vertical-align:middle;margin-left:4px;">
+                </a>
+            </div>
+            <nav class="nav">
+                <a href="#meanings">Смыслы</a>
+                <a href="#directions">Направления</a>
+                <a href="#media">Медиа</a>
+                <a href="#events">События</a>
+                <a href="#plates">Плашки</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ================================================================
+    ГЕРОЙ
+    ================================================================ -->
+
+    <section class="hero">
+        <div class="container hero-grid">
+
+            <div>
+                <h1>
+                    Молодёжный центр<br>
+                    <span class="highlight">ИКИТ</span> <span class="accent">СФУ</span>
+                </h1>
+                <p>
+                    Сообщество студентов, которые создают события, развивают науку,
+                    организуют досуг и делают жизнь института ярче каждый день.
+                </p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="number">7+</span>
+                        <span class="label">направлений</span>
+                    </div>
+                    <div class="stat">
+                        <span class="number">100+</span>
+                        <span class="label">активистов</span>
+                    </div>
+                    <div class="stat">
+                        <span class="number">50+</span>
+                        <span class="label">мероприятий</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <div class="hero-code">
+                    <span class="comment">// Кто мы</span><br>
+                    <span class="keyword">vector</span>&lt;<span class="type">string</span>&gt; <span class="function">смыслы</span> = {<br>
+                    &nbsp;&nbsp;<span class="string">"студенчество"</span>,<br>
+                    &nbsp;&nbsp;<span class="string">"общение"</span>,<br>
+                    &nbsp;&nbsp;<span class="string">"реализация"</span><br>
+                    };<br><br>
+                    <span class="keyword">for</span> (<span class="keyword">let</span> приоритеты <span class="keyword">of</span> [<span class="string">"активизм"</span>, <span class="string">"команда"</span>, <span class="string">"рост"</span>]) {<br>
+                    &nbsp;&nbsp;<span class="function">console</span>.<span class="function">log</span>(приоритеты);<br>
+                    }
+                </div>
+
+                <div class="plates-grid">
+                    <span class="icon-plate"><span class="emoji">🚀</span> Космос</span>
+                    <span class="icon-plate"><span class="emoji">💻</span> IT</span>
+                    <span class="icon-plate"><span class="emoji">🎤</span> Творчество</span>
+                    <span class="icon-plate"><span class="emoji">🏆</span> Победы</span>
+                    <span class="icon-plate"><span class="emoji">🤝</span> Команда</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================================================================
+    СМЫСЛЫ (vector<string>)
+    ================================================================ -->
+
+    <section class="section" id="meanings">
+        <div class="container">
+
+            <h2 class="section-title">Смыслы <span class="accent">МЦ</span></h2>
+            <p class="section-subtitle">То, что нас объединяет и движет вперёд.</p>
+
+            <div class="code-block">
+                <span class="comment">// Наши смыслы</span><br>
+                <span class="keyword">vector</span>&lt;<span class="type">string</span>&gt; <span class="function">смыслы</span> = {<br>
+                &nbsp;&nbsp;<span class="string">"студенчество"</span>,<br>
+                &nbsp;&nbsp;<span class="string">"общение"</span>,<br>
+                &nbsp;&nbsp;<span class="string">"реализация"</span><br>
+                };<br><br>
+                <span class="keyword">for</span> (<span class="keyword">let</span> приоритеты <span class="keyword">of</span> [<span class="string">"активизм"</span>, <span class="string">"команда"</span>, <span class="string">"рост"</span>]) {<br>
+                &nbsp;&nbsp;<span class="function">console</span>.<span class="function">log</span>(приоритеты);<br>
+                }<br><br>
+                <span class="comment">// Результат: каждый активист находит своё</span>
+            </div>
+
+            <div class="meanings-grid">
+                <div class="meaning-card">
+                    <span class="emoji">🎓</span>
+                    <h3>Студенчество</h3>
+                    <p>Быть студентом — значит быть частью большого сообщества</p>
+                </div>
+                <div class="meaning-card">
+                    <span class="emoji">💬</span>
+                    <h3>Общение</h3>
+                    <p>Нетворкинг, дружба, совместные проекты и события</p>
+                </div>
+                <div class="meaning-card">
+                    <span class="emoji">🚀</span>
+                    <h3>Реализация</h3>
+                    <p>Воплощение идей, проектов и амбиций в жизнь</p>
+                </div>
+            </div>
+
+            <div class="divider-stars">
+                <span class="line"></span>
+                <span class="stars">✦ ✦ ✦</span>
+                <span class="line"></span>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================================================================
+    НАПРАВЛЕНИЯ (enum class Роль)
+    ================================================================ -->
+
+    <section class="section" id="directions" style="background:var(--mc-100);">
+        <div class="container">
+
+            <h2 class="section-title">Направления <span class="accent">деятельности</span></h2>
+            <p class="section-subtitle">Каждый отдел МЦ ИКИТ — это команда профи.</p>
+
+            <div class="code-block">
+                <span class="comment">// Роли в МЦ ИКИТ</span><br>
+                <span class="keyword">enum class</span> <span class="type">Роль</span> {<br>
+                &nbsp;&nbsp;<span class="variable">Организатор</span>,<br>
+                &nbsp;&nbsp;<span class="variable">Волонтёр</span>,<br>
+                &nbsp;&nbsp;<span class="variable">Медиа</span>,<br>
+                &nbsp;&nbsp;<span class="variable">Куратор</span>,<br>
+                &nbsp;&nbsp;<span class="variable">Староста</span>,<br>
+                &nbsp;&nbsp;<span class="variable">Тренер</span>,<br>
+                &nbsp;&nbsp;<span class="variable">Активист</span><br>
+                };<br><br>
+                <span class="keyword">struct</span> <span class="type">Мероприятие</span> {<br>
+                &nbsp;&nbsp;<span class="type">string</span> название;<br>
+                &nbsp;&nbsp;<span class="keyword">vector</span>&lt;<span class="type">string</span>&gt; тематика;<br>
+                };
+            </div>
+
+            <div class="directions-grid">
+
+                <div class="direction-card">
+                    <span class="icon">🎬</span>
+                    <h3>Медиа и PR</h3>
+                    <p>Фото, видео, соцсети, репортажи с мероприятий и создание контента.</p>
+                </div>
+
+                <div class="direction-card">
+                    <span class="icon">🎤</span>
+                    <h3>События и творчество</h3>
+                    <p>Концерты, Посвящение первокурсников, Мисс и Мистер ИКИТ.</p>
+                </div>
+
+                <div class="direction-card">
+                    <span class="icon">🧪</span>
+                    <h3>Наука и технологии</h3>
+                    <p>Хакатоны, поддержка исследователей, популяризация науки.</p>
+                </div>
+
+                <div class="direction-card">
+                    <span class="icon">🎮</span>
+                    <h3>Киберспорт</h3>
+                    <p>Турниры, сборные команды, развитие киберспорта в институте.</p>
+                </div>
+
+                <div class="direction-card">
+                    <span class="icon">🤝</span>
+                    <h3>Адаптация</h3>
+                    <p>Помощь первокурсникам, знакомство с кафедрами и структурой.</p>
+                </div>
+
+                <div class="direction-card">
+                    <span class="icon">💡</span>
+                    <h3>Проектная работа</h3>
+                    <p>Студенческие стартапы, гранты, инновационные проекты.</p>
+                </div>
+
+            </div>
+
+            <div class="divider-stars">
+                <span class="line"></span>
+                <span class="stars">✦ ✦ ✦</span>
+                <span class="line"></span>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================================================================
+    МЕДИА-БЛОК (ВИДЕО + КАРУСЕЛЬ + АУДИО)
+    ================================================================ -->
+
+    <section class="section" id="media">
+        <div class="container">
+
+            <h2 class="section-title">Медиа <span class="accent">МЦ</span></h2>
+            <p class="section-subtitle">Видео, фото и голос актива — главные моменты жизни МЦ ИКИТ.</p>
+
+            <!-- ВИДЕО -->
+                    <!-- ВИДЕО -->
+        <div class="video-block">
+            <div style="position:relative;width:100%;padding-bottom:56.25%;background:var(--mc-900);">
+                <iframe 
+                    src="https://vkvideo.ru/video_ext.php?oid=-101721701&id=456239611&hash=b6bc1761e7576d30&hd=4" 
+                    width="1920" 
+                    height="1080" 
+                    allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;" 
+                    frameborder="0" 
+                    allowfullscreen
+                    style="position:absolute;top:0;left:0;width:100%;height:100%;border-radius:12px;"
+                ></iframe>
+            </div>
+            <div class="video-caption">
+                <span>🎥 Репортаж с главных событий года</span>
+                <div class="tags">
+                    <span>#ИКИТ</span>
+                    <span>#СФУ</span>
+                    <span>#ПрошуСлова2026</span>
+                </div>
+            </div>
+        </div>
+
+        <p style="font-size:15px;color:var(--mc-600);margin:16px 0 8px;">
+            📸 <strong>Лучшие моменты актива</strong>
+        </p>
+
+        <!-- ПРОШУ СЛОВА -->
+        <div style="background:var(--mc-50);border-radius:16px;padding:24px 28px;margin:16px 0 24px;border:1px solid var(--mc-200);">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+                <span style="font-size:28px;">🎤</span>
+                <h3 style="font-family:'Playfair Display',serif;font-size:22px;color:var(--mc-800);">Прошу слова</h3>
+            </div>
+            <p style="font-size:16px;color:var(--mc-700);line-height:1.7;">
+                <strong>Это самый крутой конкурс первокурсников!</strong> 
+                «Прошу слова» — традиционное событие, где новые студенты ИКИТ впервые выходят на сцену, 
+                заявляют о себе, показывают свои таланты и знакомятся со всем институтом. 
+                Здесь рождаются звёзды, крепнут команды и начинается настоящая студенческая жизнь. 
+                Каждый год мы ждём этот день с особым трепетом — и каждый год он превосходит ожидания!
+            </p>
+            <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;">
+                <span class="icon-plate" style="font-size:11px;padding:3px 10px;">🎯 первокурсники</span>
+                <span class="icon-plate" style="font-size:11px;padding:3px 10px;">👑 старт</span>
+                <span class="icon-plate" style="font-size:11px;padding:3px 10px;">🔥 таланты</span>
+            </div>
+        </div>
+
+            <!-- КАРУСЕЛЬ ФОТОГРАФИЙ -->
+            <div class="carousel-block">
+                <div class="carousel-track">
+
+                    <div class="carousel-slide">
+                        <div class="photo-placeholder">
+                            <img src="image/tzuOnwpYEIwZH-svaN2tR7lzteYyQ1IA6KT6ugLcLzx7l3LsTsjv_88akB-XMpEmVHKkIKkMcMu-W2qDQBSUCOjW.jpg">
+                            <span class="badge">Посвят 2025</span>
+                        </div>
+                        <div class="photo-caption">
+                            Посвящение первокурсников
+                            <small>квесты, знакомства, ночь в ИКИТ</small>
+                        </div>
+                    </div>
+
+                    <div class="carousel-slide">
+                        <div class="photo-placeholder">
+                            <img src="image/chmc.jpg">
+                            <span class="badge">ШМЦ 2025</span>
+                        </div>
+                        <div class="photo-caption">
+                            Школа Молодежного центра
+                            <small>лекции, мастер классы, практики</small>
+                        </div>
+                    </div>
+
+                    <div class="carousel-slide">
+                        <div class="photo-placeholder">
+                            <img src="image/ng.jpg">
+                            <span class="badge">Новый год 2026</span>
+                        </div>
+                        <div class="photo-caption">
+                            Кит с мешурой и в шапочке
+                            <small>подарки, гирлянды, елка</small>
+                        </div>
+                    </div>
+
+                    <div class="carousel-slide">
+                        <div class="photo-placeholder">
+                            <img src="image/mim'.jpg">
+                            <span class="badge">Мисс и Мистер ИКИТ 2026</span>
+                        </div>
+                        <div class="photo-caption">
+                            Конкурс на звание лучших студентов
+                            <small>красота, творчество, таланты</small>
+                        </div>
+                    </div>
+
+                    <div class="carousel-slide">
+                        <div class="photo-placeholder">
+                            <img src="image/forum.jpg">
+                            <span class="badge">ФАМЦ 2026</span>
+                        </div>
+                        <div class="photo-caption">
+                            Форум актива молодежного центра ИКИТ 
+                            <small>активисты тоже учатся</small>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="carousel-dots">
+                    <span class="dot active"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+            </div>
+
+            <p style="font-size:15px;color:var(--mc-600);margin:16px 0 8px;">
+                🎙️ <strong>Голос актива</strong>
+            </p>
+
+            <!-- АУДИО (ГОЛОСОВОЕ СООБЩЕНИЕ) -->
+           <div class="audio-block">
+                <div class="audio-header">
+                    <div class="avatar">🎙️</div>
+                    <div class="info">
+                        <div class="name">Голос актива</div>
+                        <div class="time">фирменная кричалка ИКИТ</div>
+                    </div>
+                </div>
+
+                <div class="audio-player">
+                    <audio controls style="width:100%;">
+                        <source src="audio/VID_20260808_181201_245.mp4.mp3" type="audio/mpeg">
+                        Ваш браузер не поддерживает аудиоплеер. Попробуйте запустить сайт в другом браузере.
+                    </audio>
+                    <span class="duration">0:07</span>
+                </div>
+
+                <div class="audio-footer">
+                    <span>📌 Голосовое сообщение от участников ИКИТ на БПС 2025</span>
+                    <span>🔊 файл загружен на сайт</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================================================================
+    ПЛАШКИ-ИКОНКИ
+    ================================================================ -->
+
+    <section class="section" id="plates" style="background:var(--mc-100);">
+        <div class="container">
+
+            <h2 class="section-title">Плашки <span class="accent">и теги</span></h2>
+            <p class="section-subtitle">Визуальные якоря для контента МЦ ИКИТ.</p>
+
+            <div style="display:flex;flex-direction:column;gap:20px;">
+
+                <div>
+                    <h3 style="font-size:16px;font-weight:600;color:var(--mc-700);margin-bottom:10px;">📌 Стандартные</h3>
+                    <div class="plates-grid">
+                        <span class="icon-plate"><span class="emoji">🚀</span> Космос</span>
+                        <span class="icon-plate"><span class="emoji">💻</span> IT</span>
+                        <span class="icon-plate"><span class="emoji">🎤</span> Творчество</span>
+                        <span class="icon-plate"><span class="emoji">🏆</span> Победы</span>
+                        <span class="icon-plate"><span class="emoji">🤝</span> Команда</span>
+                        <span class="icon-plate"><span class="emoji">📸</span> Медиа</span>
+                        <span class="icon-plate"><span class="emoji">🧠</span> Наука</span>
+                        <span class="icon-plate"><span class="emoji">🎮</span> Киберспорт</span>
+                        <span class="icon-plate"><span class="emoji">🌟</span> События</span>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 style="font-size:16px;font-weight:600;color:var(--mc-700);margin-bottom:10px;">🔘 Акцентные</h3>
+                    <div class="plates-grid">
+                        <span class="icon-plate-accent"><span class="emoji">🔥</span> Активист</span>
+                        <span class="icon-plate-accent"><span class="emoji">💎</span> Команда мечты</span>
+                        <span class="icon-plate-accent"><span class="emoji">⚡</span> Драйв</span>
+                        <span class="icon-plate-accent"><span class="emoji">🚀</span> Прорыв</span>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 style="font-size:16px;font-weight:600;color:var(--mc-700);margin-bottom:10px;">◻️ Контурные</h3>
+                    <div class="plates-grid">
+                        <span class="icon-plate-outline"><span class="emoji">📱</span> Медиаотдел</span>
+                        <span class="icon-plate-outline"><span class="emoji">📢</span> Инфоарм</span>
+                        <span class="icon-plate-outline"><span class="emoji">📺</span> MAX-канал</span>
+                        <span class="icon-plate-outline"><span class="emoji">💬</span> Telegram</span>
+                        <span class="icon-plate-outline"><span class="emoji">🏛️</span> УОО ИКИТ</span>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 style="font-size:16px;font-weight:600;color:var(--mc-700);margin-bottom:10px;">🏷️ Теги мероприятий</h3>
+                    <div class="plates-grid">
+                        <span class="icon-plate" style="background:var(--mc-50);border-color:var(--mc-300);"><span class="emoji">🎯</span> адаптация</span>
+                        <span class="icon-plate" style="background:var(--mc-50);border-color:var(--mc-300);"><span class="emoji">👑</span> конкурс</span>
+                        <span class="icon-plate" style="background:var(--mc-50);border-color:var(--mc-300);"><span class="emoji">🎉</span> праздник</span>
+                        <span class="icon-plate" style="background:var(--mc-50);border-color:var(--mc-300);"><span class="emoji">💼</span> бизнес</span>
+                        <span class="icon-plate" style="background:var(--mc-50);border-color:var(--mc-300);"><span class="emoji">🤝</span> нетворкинг</span>
+                        <span class="icon-plate" style="background:var(--mc-50);border-color:var(--mc-300);"><span class="emoji">🧠</span> интеллект</span>
+                        <span class="icon-plate" style="background:var(--mc-50);border-color:var(--mc-300);"><span class="emoji">🚀</span> развитие</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================================================================
+    МЕРОПРИЯТИЯ (struct Мероприятие)
+    ================================================================ -->
+
+    <section class="section" id="events">
+        <div class="container">
+
+            <h2 class="section-title">События <span class="accent">ИКИТ</span></h2>
+            <p class="section-subtitle">То, что объединяет студентов и создаёт атмосферу.</p>
+
+            <div class="code-block">
+                <span class="comment">// Структура мероприятия</span><br>
+                <span class="keyword">struct</span> <span class="type">Мероприятие</span> {<br>
+                &nbsp;&nbsp;<span class="type">string</span> название;<br>
+                &nbsp;&nbsp;<span class="keyword">vector</span>&lt;<span class="type">string</span>&gt; тематика;<br>
+                &nbsp;&nbsp;<span class="type">string</span> сезон;<br>
+                };<br><br>
+                <span class="keyword">vector</span>&lt;<span class="type">Мероприятие</span>&gt; <span class="function">календарь</span> = {<br>
+                &nbsp;&nbsp;{ <span class="string">"День знаний"</span>, {<span class="string">"адаптация"</span>, <span class="string">"команда"</span>}, <span class="string">"осень"</span> },<br>
+                &nbsp;&nbsp;{ <span class="string">"Мисс и Мистер ИКИТ"</span>, {<span class="string">"творчество"</span>, <span class="string">"конкурс"</span>}, <span class="string">"зима"</span> },<br>
+                &nbsp;&nbsp;{ <span class="string">"Неделя ИКИТ"</span>, {<span class="string">"праздник"</span>, <span class="string">"космос"</span>}, <span class="string">"весна"</span> },<br>
+                &nbsp;&nbsp;{ <span class="string">"ИТ-компания"</span>, {<span class="string">"бизнес"</span>, <span class="string">"игра"</span>}, <span class="string">"лето"</span> }<br>
+                };
+            </div>
+
+            <div class="events-grid">
+
+                <div class="event-card">
+                    <span class="tag">🍂 Осень</span>
+                    <h4>День знаний и Посвящение</h4>
+                    <p>Знакомство первокурсников с институтом, кафедрами и студенческой жизнью. Квесты, площадки и настоящая «сессия» в игровом формате.</p>
+                    <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;">
+                        <span class="icon-plate" style="font-size:11px;padding:3px 10px;">🎯 адаптация</span>
+                        <span class="icon-plate" style="font-size:11px;padding:3px 10px;">🤝 команда</span>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <span class="tag">❄️ Зима</span>
+                    <h4>Новый год в ИКИТ</h4>
+                    <p>Конкурсы, новогодние подарки, разговоры с дедом морозом и многое</p>
+                    <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;">
+                        <span class="icon-plate" style="font-size:11px;padding:3px 10px;">🎆 гирлянды</span>
+                        <span class="icon-plate" style="font-size:11px;padding:3px 10px;">☃️ снег</span>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <span class="tag">🌱 Весна</span>
+                    <h4>Неделя ИКИТ</h4>
+                    <p>Ежегодное празднование Дня рождения института и Дня космонавтики. Мероприятия от каждого отдела МЦ, День партнёров и IT-компаний.</p>
+                    <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;">
+                        <span class="icon-plate" style="font-size:11px;padding:3px 10px;">🎉 праздник</span>
+                        <span class="icon-plate" style="font-size:11px;padding:3px 10px;">🚀 космос</span>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <span class="tag">☀️ Лето</span>
+                    <h4>Университетские смены</h4>
+                    <p>Учеба, разработка, журналистика, командообразование и создание собственных проектов.</p>
+                    <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;">
+                        <span class="icon-plate" style="font-size:11px;padding:3px 10px;">💼 бизнес</span>
+                        <span class="icon-plate" style="font-size:11px;padding:3px 10px;">🎮 игра</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="divider-stars">
+                <span class="line"></span>
+                <span class="stars">✦ ✦ ✦</span>
+                <span class="line"></span>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================================================================
+    ФУТЕР
+    ================================================================ -->
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <p>© 2026 МЦ ИКИТ СФУ</p>
+            <div class="socials">
+                <a href="#">MAX</a>
+                <a href="#">VK</a>
+                <a href="#">Сайт</a>
+                <a href="#">СФУ</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================================================================
+    ПРОСТОЙ JS ДЛЯ КАРУСЕЛИ
+    ================================================================ -->
+
+    <script>
+        const dots = document.querySelectorAll('.carousel-dots .dot');
+        const track = document.querySelector('.carousel-track');
+
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                track.scrollTo({
+                    left: index * track.clientWidth,
+                    behavior: 'smooth'
+                });
+                dots.forEach(d => d.classList.remove('active'));
+                dot.classList.add('active');
+            });
+        });
+
+        track.addEventListener('scroll', () => {
+            const scrollPos = track.scrollLeft;
+            const slideWidth = track.clientWidth;
+            const activeIndex = Math.round(scrollPos / slideWidth);
+            dots.forEach((d, i) => {
+                d.classList.toggle('active', i === activeIndex);
+            });
+        });
+
+        const playBtn = document.querySelector('.play-btn');
+        let isPlaying = false;
+        playBtn.addEventListener('click', () => {
+            isPlaying = !isPlaying;
+            playBtn.textContent = isPlaying ? '⏸' : '▶';
+        });
+    </script>
+
+</body>
+</html>
